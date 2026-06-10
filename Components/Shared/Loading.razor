@@ -1,0 +1,18 @@
+﻿@inherits Fluxor.Blazor.Web.Components.FluxorComponent
+@using Fluxor
+@using blazor.fluxor.demo.Store.UI
+@inject IState<UIState> UIState
+
+@if (UIState.Value.IsLoading)
+{
+    <div class="loading-overlay" role="alert" aria-live="assertive" aria-busy="true">
+        <div class="loading-box">
+            <span class="spinner-border" role="status" aria-hidden="true"></span>
+            <em class="loading-text">@Text</em>
+        </div>
+    </div>
+}
+
+@code {
+    [Parameter] public string Text { get; set; } = "Loading...";
+}

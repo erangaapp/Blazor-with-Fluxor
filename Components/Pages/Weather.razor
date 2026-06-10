@@ -1,0 +1,58 @@
+﻿@page "/weather"
+
+@using Fluxor
+@using blazor.fluxor.demo.Components.Shared
+@using blazor.fluxor.demo.Dto
+@using blazor.fluxor.demo.Store.Weather
+
+@implements IDisposable
+@inject IDispatcher Dispatcher
+@inject IActionSubscriber ActionSubscriber
+
+<PageTitle>Weather</PageTitle>
+
+<h1>Weather</h1>
+
+<p>This component demonstrates showing data.</p>
+
+@if (forecasts != null)
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th aria-label="Temperature in Celsius">Temp. (C)</th>
+                <th aria-label="Temperature in Fahrenheit">Temp. (F)</th>
+                <th>Summary</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var forecast in forecasts)
+            {
+                <tr>
+                    <td>@forecast.Date.ToShortDateString()</td>
+                    <td>@forecast.TemperatureC</td>
+                    <td>@forecast.TemperatureF</td>
+                    <td>@forecast.Summary</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@code {
+    private WeatherForecastDto[]? forecasts;
+
+    protected override void OnInitialized()
+    {
+        ActionSubscriber.SubscribeToAction<SetForecastsAction>(this, action =>
+        {
+            forecasts = action.Forecasts;
+            InvokeAsync(StateHasChanged);
+        });
+
+        Dispatcher.Dispatch(new LoadWeatherAction());
+    }
+
+    public void Dispose() => ActionSubscriber.UnsubscribeFromAllActions(this);
+}

@@ -1,0 +1,32 @@
+﻿@inherits LayoutComponentBase
+
+@using Fluxor
+@using Store.Counter
+@using blazor.fluxor.demo.Components.Pages
+@using blazor.fluxor.demo.Components.Shared
+
+@inject IState<CounterState> CounterState
+
+<div class="page">
+    <div class="sidebar">
+        <NavMenu />
+    </div>
+
+    <main>
+        <div class="top-row px-4">
+            <CounterResult Label="Counter Top:" />
+            <a href="https://learn.microsoft.com/aspnet/core/" target="_blank">About</a>
+        </div>
+
+        <article class="content px-4">
+            <Loading Text="Loading..." />
+            @Body
+        </article>
+    </main>
+</div>
+
+<div id="blazor-error-ui" data-nosnippet>
+    An unhandled error has occurred.
+    <a href="." class="reload">Reload</a>
+    <span class="dismiss">🗙</span>
+</div>

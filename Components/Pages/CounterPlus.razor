@@ -1,0 +1,23 @@
+﻿@page "/counter-plus"
+
+@using Fluxor
+@using Store.Counter
+
+@inject IDispatcher Dispatcher
+@inject IState<CounterState> CounterState
+
+<PageTitle>Counter</PageTitle>
+
+<h1>Counter Plus</h1>
+
+<CounterResult Label="Counter" />
+
+<button class="btn btn-primary" @onclick="IncrementCount">Click me</button>
+
+@code {
+
+    private void IncrementCount()
+    {
+        Dispatcher.Dispatch(new IncrementCounterAction());
+    }
+}

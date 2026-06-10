@@ -1,0 +1,13 @@
+﻿@inherits Fluxor.Blazor.Web.Components.FluxorComponent
+
+@using Fluxor
+@using Store.Counter
+
+@inject IState<CounterState> CounterState
+
+<div>@Label @CounterState.Value.Count</div>
+
+@code {
+    [Parameter]
+    public string Label { get; set; } = "Counter";
+}
